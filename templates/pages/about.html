@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Platforma Haqida
+{% endblock %}
+
+{% block content %}
+<div class="about-magazine-wrapper" style="background: radial-gradient(circle at center, #15111e 0%, #07050a 100%); padding: 90px 20px; font-family: 'Inter', sans-serif; color: #e5e7eb;">
+    <div class="container" style="max-width: 1140px; margin: 0 auto;">
+        
+        <div class="row" style="display: flex; flex-wrap: wrap; margin-bottom: 70px; align-items: center;">
+            <div class="col-md-7" style="flex: 0 0 100%; max-width: 100%; text-align: center; margin-bottom: 30px;">
+                <p style="text-transform: uppercase; letter-spacing: 4px; font-size: 0.8rem; color: #00f2fe; font-weight: 700; margin-bottom: 15px; text-shadow: 0 0 8px rgba(0,242,254,0.4);">
+                    // Biz haqimizda qisqacha
+                </p>
+                <h1 style="font-size: 3.5rem; font-weight: 800; line-height: 1.2; margin: 0; color: #fff; letter-spacing: -1px; text-shadow: 0 0 15px rgba(255,255,255,0.1);">
+                    Raqamli davrning mukammal tasmasi.
+                </h1>
+                <p style="font-size: 1.15rem; color: #b0a8c0; line-height: 1.8; max-width: 800px; margin: 25px auto 0 auto;">
+                    Newsfeed — shunchaki yangiliklar sayti emas. Bu tartibsiz axborot oqimini jilovlovchi, eng sara va ishonchli xabarlarni vizual san'at darajasiga ko'taruvchi platformadir.
+                </p>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 30px; padding: 40px 0; margin-bottom: 70px;">
+            
+            <div class="principle-item" style="flex: 1; min-width: 280px; background: rgba(255,255,255,0.03); border: 1px solid rgba(210, 132, 210, 0.2); border-radius: 12px; padding: 30px; box-shadow: 0 0 15px rgba(210,132,210,0.05);">
+                <span style="font-size: 2.5rem; font-weight: 800; color: #d284d2; text-shadow: 0 0 10px rgba(210,132,210,0.4);">01</span>
+                <h3 style="font-size: 1.4rem; font-weight: 700; color: #fff; margin: 15px 0 10px 0;">Bizning Maqsad</h3>
+                <p style="color: #b0a8c0; line-height: 1.7; font-size: 0.95rem; margin: 0;">
+                    Foydalanuvchilarga axborot ummonidan eng muhim xabarlarni filtrlangan, tushunarli va qulay formatda yetkazish. Biz vaqtingizni qadrlaymiz.
+                </p>
+            </div>
+
+            <div class="principle-item" style="flex: 1; min-width: 280px; background: rgba(255,255,255,0.03); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 12px; padding: 30px; box-shadow: 0 0 15px rgba(0,242,254,0.05);">
+                <span style="font-size: 2.5rem; font-weight: 800; color: #00f2fe; text-shadow: 0 0 10px rgba(0,242,254,0.4);">02</span>
+                <h3 style="font-size: 1.4rem; font-weight: 700; color: #fff; margin: 15px 0 10px 0;">Tezkorlik va Sifat</h3>
+                <p style="color: #b0a8c0; line-height: 1.7; font-size: 0.95rem; margin: 0;">
+                    Texnologiya, sport va jahon voqealarini real vaqt rejimida kuzatib boring. Har qanday qurilmada ortiqcha yuklamalarsiz ochiluvchi yengil kod tizimi.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="magazine-grid-section">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 2.2rem; font-weight: 800; color: #fff; letter-spacing: -1px; margin: 0;">
+                    Loyiha Yangiliklari Tasmasi
+                </h2>
+                <div style="width: 60px; height: 3px; background: #00f2fe; margin: 15px auto 0 auto; box-shadow: 0 0 8px #00f2fe;"></div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px;" class="mag-grid">
+                
+                <div class="mag-card big-story" style="display: flex; flex-direction: column; background: #0f0c1b; border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; overflow: hidden; position: relative; min-height: 450px; justify-content: flex-end; padding: 40px; box-sizing: border-box;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+                        <img src="{% static 'images/gta6.jpg' %}" alt="GTA 6" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.4; transition: transform 0.6s ease;" onerror="this.src='https://picsum.photos/600/450?random=1'" class="mag-img">
+                    </div>
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, #07050a 20%, rgba(11,12,16,0) 100%); z-index: 2;"></div>
+                    
+                    <div style="position: relative; z-index: 3;">
+                        <span style="color: #d284d2; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">O'yinlar bo'limi</span>
+                        <h3 style="font-size: 1.8rem; font-weight: 700; color: #fff; margin: 15px 0; line-height: 1.3;">
+                            <a href="#" style="color: #fff; text-decoration: none;" class="mag-title-link">GTA 6 sentyabrni video o'yin Battle Royalega aylantirdi</a>
+                        </h3>
+                        <p style="color: #b0a8c0; font-size: 0.95rem; line-height: 1.6; margin: 0;">
+                            Biz yillar davomida butun o'yin sanoati Grand Theft Auto 6 ga eng keng o'rin berishini bilardik, ammo bu darajada emas...
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mag-card" style="display: flex; flex-direction: column; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                    <div style="height: 180px; overflow: hidden; border-radius: 6px; margin-bottom: 15px;">
+                        <img src="{% static 'images/pokemon.jpg' %}" alt="Pokemon" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" onerror="this.src='https://picsum.photos/400/300?random=2'" class="mag-img">
+                    </div>
+                    <span style="color: #00f2fe; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Texnologiya</span>
+                    <h4 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin: 10px 0; line-height: 1.4;">
+                        <a href="#" style="color: #fff; text-decoration: none;" class="mag-title-link">Niantic Spatial: Pokémon Go ma'lumotlari dronlar uchun foydali</a>
+                    </h4>
+                    <p style="color: #b0a8c0; font-size: 0.88rem; line-height: 1.5; margin: 0;">
+                        O'yinchilar tomonidan to'plangan joylashuv ma'lumotlari dron tizimlarini mukammallashtirishda qo'llanilmoqda.
+                    </p>
+                </div>
+
+                <div class="mag-card" style="display: flex; flex-direction: column; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                    <div style="height: 180px; overflow: hidden; border-radius: 6px; margin-bottom: 15px;">
+                        <img src="{% static 'images/xbox.jpg' %}" alt="Xbox" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" onerror="this.src='https://picsum.photos/400/300?random=3'" class="mag-img">
+                    </div>
+                    <span style="color: #d284d2; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Biznes</span>
+                    <h4 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin: 10px 0; line-height: 1.4;">
+                        <a href="#" style="color: #fff; text-decoration: none;" class="mag-title-link">Microsoft rahbari: Xbox o'yinlari YouTube platformasida daromadli</a>
+                    </h4>
+                    <p style="color: #b0a8c0; font-size: 0.88rem; line-height: 1.5; margin: 0;">
+                        Satya Nadella o'yin sohasini global translyatsiyalar orqali monetizatsiya qilishning yangi qirralarini ochdi.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    @media (max-width: 992px) {
+        .mag-grid { grid-template-columns: 1fr 1fr !important; }
+        .big-story { grid-column: span 2 !important; min-height: 380px !important; }
+    }
+    @media (max-width: 768px) {
+        .principle-item { padding: 20px !important; }
+        .mag-grid { grid-template-columns: 1fr !important; }
+        .big-story { grid-column: span 1 !important; padding: 25px !important; }
+    }
+
+    .mag-card {
+        cursor: pointer;
+        transition: border 0.3s ease;
+    }
+    .mag-card:hover {
+        border-color: #00f2fe !important;
+    }
+    .mag-card:hover .mag-img {
+        transform: scale(1.03);
+    }
+    .mag-title-link {
+        transition: color 0.3s ease;
+    }
+    .mag-card:hover .mag-title-link {
+        color: #00f2fe !important;
+    }
+</style>
+{% endblock %}

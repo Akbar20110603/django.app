@@ -1,0 +1,342 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <title>
+    {% block title %} Mening sahifam {% endblock %}
+  </title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/font-awesome.min.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/animate.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/font.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/li-scroller.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/slick.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/jquery.fancybox.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/theme.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/style.css' %}">
+  
+  <style>
+    body {
+      background: radial-gradient(circle at center, #161224 0%, #07050a 100%) !important;
+      color: #e5e7eb;
+      user-select: none;
+    }
+
+    .header_top {
+      background-color: #0e0a16 !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 5px 0;
+    }
+    .top_nav li a {
+      color: #b0a8c0 !important;
+      transition: color 0.3s ease;
+    }
+    .top_nav li a:hover {
+      color: #00f2fe !important; 
+    }
+    .header_top_right p {
+      color: #00f2fe !important;
+      text-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+      font-weight: 600;
+    }
+
+    .brand_banner_container {
+      position: relative;
+      background-image: url('https://static.vecteezy.com/system/resources/previews/024/494/836/non_2x/a-planet-earth-with-a-sunshine-on-it-ai-generated-free-photo.jpg');
+      text-align: center;
+      padding: 65px;
+      height: 255px;
+      background-position: center 40%;
+      background-size: cover;
+      border-radius: 8px;
+      margin: 15px 0;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .brand_banner_container::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to bottom, rgba(13, 10, 18, 0.4), rgba(7, 5, 10, 0.85));
+      z-index: 1;
+    }
+
+    .brand_banner_container h1 {
+      position: relative;
+      z-index: 2;
+      font-size: 60px;
+      font-weight: 900;
+      letter-spacing: 10px;
+      margin: 0;
+      color: #ffffff !important;
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(0, 242, 254, 0.7), 0 0 40px rgba(0, 242, 254, 0.3);
+    }
+
+    #navArea {
+      margin-bottom: 20px;
+    }
+    .navbar-inverse {
+      background-color: #110d1f !important;
+      border: 1px solid rgba(255, 255, 255, 0.05) !important;
+      border-radius: 6px;
+    }
+    .main_nav li a {
+      color: #dbd7e4 !important;
+      font-weight: 600;
+      transition: all 0.3s ease !important;
+    }
+    .main_nav li a:hover, .main_nav li.active a {
+      background-color: rgba(0, 242, 254, 0.1) !important;
+      color: #00f2fe !important;
+    }
+    .dropdown-menu {
+      background-color: #110d1f !important;
+      border: 1px solid rgba(0, 242, 254, 0.2) !important;
+    }
+    .dropdown-menu li a {
+      color: #dbd7e4 !important;
+      padding: 10px 20px;
+    }
+    .dropdown-menu li a:hover {
+      background-color: #00f2fe !important;
+      color: #000000 !important;
+    }
+
+    .latest_newsarea {
+      background: #110d1f !important;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .latest_newsarea span {
+      background: #d284d2 !important; 
+      color: #fff !important;
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(210, 132, 210, 0.6);
+    }
+    .news_sticker li a {
+      color: #dbd7e4 !important;
+    }
+    .news_sticker li a:hover {
+      color: #00f2fe !important;
+    }
+
+    #footer {
+      background: #09060d !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 40px;
+      border-radius: 8px 8px 0 0;
+    }
+    .footer_widget h2 {
+      color: #ffffff !important;
+      border-bottom: 2px solid #d284d2 !important;
+      padding-bottom: 10px;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .tag_nav li a {
+      background: rgba(255, 255, 255, 0.03) !important;
+      border: 1px solid rgba(255, 255, 255, 0.05) !important;
+      color: #b0a8c0 !important;
+      transition: all 0.3s ease;
+    }
+    .tag_nav li a:hover {
+      background: #00f2fe !important;
+      color: #000000 !important;
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+      border-color: #00f2fe !important;
+    }
+    .footer_widget address {
+      color: #b0a8c0 !important;
+      line-height: 1.6;
+    }
+    .footer_bottom {
+      background: #050308 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="preloader">
+    <div id="status">&nbsp;</div>
+  </div>
+  
+  <a class="scrollToTop" href="#"><i class="fa fa-angle-up"></i></a>
+  
+  <div class="container">
+    <header id="header">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+          <div class="header_top">
+            <div class="header_top_left">
+              <ul class="top_nav">
+                <li><a href="{% url 'index' %}">Asosiy</a></li>
+                <li><a href="{% url 'about' %}">Haqida</a></li>
+                <li><a href="{% url 'contact' %}">Bog'lanish</a></li>
+              </ul>
+            </div>
+            <div class="header_top_right">
+              <p class="kun">Yuklanmoqda...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="brand_banner_container">
+          <h1>NewsFeed</h1>
+        </div>
+      </div>
+    </div>
+
+    <section id="navArea">
+      <nav class="navbar navbar-inverse" role="navigation">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar"
+            aria-expanded="false" aria-controls="navbar"> 
+            <span class="sr-only">Toggle navigation</span> 
+            <span class="icon-bar"></span> 
+            <span class="icon-bar"></span> 
+            <span class="icon-bar"></span> 
+          </button>
+        </div>
+        <div id="navbar" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav main_nav">
+            <li class="active">
+              <a href="{% url 'index' %}">
+                <span class="fa fa-home desktop-home"></span>
+                <span class="mobile-show">Home</span>
+              </a>
+            </li>
+
+            {% for categ in categrs %}
+            <li><a href="{% url 'category_news' categ.id %}">{{categ.name}}</a></li>
+            {% endfor %}
+
+            <li class="dropdown"> 
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Mobil olam</a>
+              <ul class="dropdown-menu" role="menu">
+                <li><a href="#">Android</a></li>
+                <li><a href="#">Samsung</a></li>
+                <li><a href="#">Nokia</a></li>
+                <li><a href="#">Xiaomi</a></li>
+                <li><a href="#">iPhone (iOS)</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </section>
+    
+    <section id="newsSection">
+      <div class="row">
+        <div class="col-lg-12 col-md-12">
+          <div class="latest_newsarea"> 
+            <span>SO'NGGI YANGILIKLAR</span>
+            <ul id="ticker01" class="news_sticker">
+              {% for new in news %}
+              <li><a href="{{new.id}}"><img src="{{new.image.url}}" alt="">{{new.title}}</a></li>
+              {% endfor %}
+            </ul>
+            <div class="social_area">
+              <ul class="social_nav">
+                <li class="facebook"><a target="_blank" href="https://www.facebook.com/"></a></li>
+                <li class="twitter"><a target="_blank" href="https://x.com/"></a></li>
+                <li class="flickr"><a target="_blank" href="https://www.flickr.com/"></a></li>
+                <li class="pinterest"><a target="_blank" href="https://www.pinterest.com/"></a></li>
+                <li class="googleplus"><a target="_blank" href="#"></a></li>
+                <li class="vimeo"><a target="_blank" href="https://vimeo.com/"></a></li>
+                <li class="youtube"><a target="_blank" href="https://www.youtube.com/"></a></li>
+                <li class="mail"><a target="_blank" href="https://mail.google.com/"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer id="footer">
+      <div class="footer_top">
+        <div class="row">
+          <div class="col-lg-4 col-md-4 col-sm-4">
+            <div class="footer_widget wow fadeInLeftBig">
+              <h2>Galereya</h2>
+              <p style="color: #b0a8c0;">Koinot va texnologiya olamiga oid eng so'nggi vizual onlarni bizning galereyada kuzating.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-4 col-sm-4">
+            <div class="footer_widget wow fadeInDown">
+              <h2>Kategoriyalar</h2>
+              <ul class="tag_nav">
+                {% for categ in categrs %}
+                <li>
+                  <a href="{% url 'category_news' categ.id %}">
+                    {{ categ.name }}
+                  </a>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-4 col-sm-4">
+            <div class="footer_widget wow fadeInRightBig">
+              <h2>Aloqa</h2>
+              <address>
+                Mukammal yangiliklar platformasi, Kiber-Markaz St. Suite 25, Toshkent, O'zbekiston. <br>
+                Telefon: +998 (99) 616-86-86 | +998 (93) 600-12-82
+              </address>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer_bottom">
+        <p class="copyright">Mualliflik huquqi &copy; 2026 <a href="{% url 'index' %}" style="color: #00f2fe;">NewsFeed</a></p>
+        <p class="developer" style="color: #b0a8c0;">Akbar Nurmuhammedov tomonidan yaratilgan</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="{% static 'assets/js/jquery.min.js' %}"></script>
+  <script src="{% static 'assets/js/wow.min.js' %}"></script>
+  <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'assets/js/slick.min.js' %}"></script>
+  <script src="{% static 'assets/js/jquery.li-scroller.1.0.js' %}"></script>
+  <script src="{% static 'assets/js/jquery.newsTicker.min.js' %}"></script>
+  <script src="{% static 'assets/js/jquery.fancybox.pack.js' %}"></script>
+  <script src="{% static 'assets/js/custom.js' %}"></script>
+  
+  <script>
+    function realVaqt() {
+      let kun = new Date();
+      let hafta = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+      let haftaKuni = hafta[kun.getDay()];
+      let sana = String(kun.getDate()).padStart(2, '0');
+      let oy = String(kun.getMonth() + 1).padStart(2, '0');
+      let yil = kun.getFullYear();
+      let toliqVaqt = `${haftaKuni}, ${sana}.${oy}.${yil}`;
+      document.querySelector('.header_top_right .kun').innerHTML = toliqVaqt;
+    }
+    realVaqt();
+    setInterval(realVaqt, 1000);
+  </script>
+</body>
+</html>

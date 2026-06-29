@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}
+Bog'lanish
+{% endblock %}
+{% block content %}
+<style>
+  .neon-section {
+    padding: 60px 0;
+    background: radial-gradient(circle at center, #1a1525 0%, #0d0a12 100%);
+    width: 100%;
+  }
+
+  .neon-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(210, 132, 210, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(210, 132, 210, 0.15), inset 0 0 15px rgba(255, 255, 255, 0.02);
+    padding: 40px;
+    text-align: center;
+    width: 100%;
+    margin-left: 200px;
+  }
+
+  .neon-title {
+    color: #ffffff;
+    font-size: 28px;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(210, 132, 210, 0.6), 0 0 20px rgba(210, 132, 210, 0.4);
+    margin-bottom: 20px;
+  }
+
+  .neon-text {
+    color: #b0a8c0;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+  }
+
+  .neon-input {
+    background: rgba(13, 10, 18, 0.6) !important;
+    border: 1px solid rgba(0, 242, 254, 0.3) !important;
+    color: #ffffff !important;
+    text-align: center;
+    height: 50px;
+    border-radius: 8px !important;
+    transition: all 0.3s ease-in-out !important;
+  }
+
+  .neon-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .neon-input:focus {
+    border-color: #00f2fe !important;
+    box-shadow: 0 0 12px rgba(0, 242, 254, 0.5) !important;
+    outline: none;
+  }
+
+  .neon-textarea {
+    height: auto !important;
+    padding-top: 12px;
+    resize: vertical;
+  }
+
+  .neon-btn {
+    background: linear-gradient(45deg, #d284d2, #884388);
+    color: white;
+    border: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 14px 40px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(210, 132, 210, 0.4);
+    transition: all 0.3s ease;
+    margin-top: 10px;
+  }
+
+  .neon-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(210, 132, 210, 0.8);
+    color: #ffffff;
+  }
+</style>
+
+<section class="neon-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10 col-sm-12 d-flex justify-content-center">
+        <div class="neon-card">
+
+          <h2 class="neon-title">
+            Biz bilan bog'lanish
+          </h2>
+
+          <p class="neon-text">
+            Biz bilan bog'lanish uchun quyidagi formani to'ldiring. Savollaringiz, takliflaringiz yoki
+            fikr-mulohazalaringiz bo'lsa, xabar qoldiring. Tez orada siz bilan bog'lanamiz.
+          </p>
+
+          <form action="#" style="width: 100%;">
+            <div class="form-group mb-3">
+              <input class="form-control neon-input" type="text" placeholder="Ismingiz*" required>
+            </div>
+
+            <div class="form-group mb-3">
+              <input class="form-control neon-input" type="email" placeholder="Elektron pochta manzilingiz*" required>
+            </div>
+
+            <div class="form-group mb-4">
+              <textarea class="form-control neon-input neon-textarea" placeholder="Xabaringiz*" rows="5"
+                required></textarea>
+            </div>
+
+            <button type="submit" class="btn neon-btn">
+              Xabar yuborish
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

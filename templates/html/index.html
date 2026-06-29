@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+{% block title %}
+Asosiy sahifa
+{% endblock %}
+{% block content %}
+
+<style>
+  #sliderSection, #contentSection {
+    background: radial-gradient(circle at center, #1a1525 0%, #0d0a12 100%);
+    color: #e5e7eb;
+    padding: 30px 0;
+  }
+  
+  .section-neon-title {
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ffffff;
+    background-color: #d284d2;
+    display: inline-block;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px rgba(210, 132, 210, 0.6);
+    box-shadow: 0 0 15px rgba(210, 132, 210, 0.3);
+  }
+  
+  .custom-neon-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .catg_title, .slider_tittle, .bsbig_fig figcaption a {
+    color: #ffffff !important;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    text-decoration: none;
+  }
+
+  .catg_title:hover, .slider_tittle:hover, .bsbig_fig figcaption a:hover {
+    color: #00f2fe !important; 
+  }
+
+  .text-muted-custom {
+    color: #b0a8c0 !important;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .catgArchive {
+    background: #130f1d;
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    color: white;
+    padding: 8px;
+    width: 100%;
+    border-radius: 4px;
+  }
+</style>
+
+<section id="sliderSection">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-md-8 col-sm-12 mb-4">
+        <div class="slick_slider" style="border-radius: 8px; overflow: hidden; box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+          {% for new in news %}
+          <div class="single_iteam" style="position: relative;"> 
+            <a href="{{new.id}}"> <img src="{{new.image.url}}" alt="" style="width: 100%; object-fit: cover;"></a>
+            <div class="slider_article" style="position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(13,10,18,0.95), rgba(13,10,18,0)); padding: 30px 20px;">
+              <a class="slider_tittle" href="{{new.id}}" style="font-size: 22px; display: block; margin-bottom: 10px;">{{new.title}}</a>
+              <p class="text-muted-custom mb-0">{{new.body | truncatechars:120}}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      
+      <div class="col-lg-4 col-md-4 col-sm-12">
+        <div class="latest_post custom-neon-card">
+          <h2 class="section-neon-title" style="background-color: #00f2fe; text-shadow: 0 0 8px rgba(0, 242, 254, 0.6); box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);"><span>SO'NGGI POSTLAR</span></h2>
+          <div class="latest_post_container">
+            <div id="prev-button" style="color: #00f2fe; text-align: center; cursor: pointer; margin-bottom: 10px;"><i class="fa fa-chevron-up"></i></div>
+            <ul class="latest_postnav list-unstyled">
+              {% for new in published %}
+              <li class="mb-3 pb-2" style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <div class="media d-flex"> 
+                  <a href="{{new.id}}" class="media-left me-3" style="flex-shrink: 0;"> 
+                    <img alt="" src="{{new.image.url}}" style="width: 70px; height: 50px; object-fit: cover; border-radius: 4px;">
+                  </a>
+                  <div class="media-body"> 
+                    <a href="{{new.id}}" class="catg_title" style="font-size: 14px;">{{new.title}}</a>
+                  </div>
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+            <div id="next-button" style="color: #00f2fe; text-align: center; cursor: pointer; margin-top: 10px;"><i class="fa fa-chevron-down"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contentSection">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-md-8 col-sm-12">
+        <div class="left_content">
+          
+          <div class="single_post_content custom-neon-card">
+            <h2 class="section-neon-title"><span>BIZNES</span></h2>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <ul class="business_catgnav list-unstyled m-0">
+                  <li>
+                    <figure class="bsbig_fig m-0"> 
+                      <a href="pages/single_page.html" class="featured_img d-block mb-3" style="border-radius: 6px; overflow: hidden;"> 
+                        <img alt="" src="images/featured_img1.jpg" style="width: 100%; object-fit: cover;"> 
+                      </a>
+                      <figcaption class="mb-2"> 
+                        <a href="pages/single_page.html" style="font-size: 16px;">Biznesda muvaffaqiyat — bu hech qachon yiqilmaslik emas, balki har safar yiqilganda qayta tura olishdir.</a>
+                      </figcaption>
+                      <p class="text-muted-custom">Muvaffaqiyatli tadbirkor va boshqalar o'rtasidagi farq — bilim yoki kuchda emas, balki oxirigacha borishga bo'lgan kuchli irodadadir.</p>
+                    </figure>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <ul class="spost_nav list-unstyled">
+                  {% for new in biznes %}
+                  <li class="mb-3">
+                    <div class="media d-flex"> 
+                      <a href="{{new.id}}" class="media-left me-3" style="flex-shrink: 0;"> 
+                        <img alt="" src="{{new.image.url}}" style="width: 80px; height: 60px; object-fit: cover; border-radius: 4px;"> 
+                      </a>
+                      <div class="media-body"> <a href="{{new.id}}" class="catg_title">{{new.title}}</a></div>
+                    </div>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="fashion_technology_area row">
+            <div class="col-md-6 mb-4">
+              <div class="single_post_content custom-neon-card h-100">
+                <h2 class="section-neon-title"><span>TA'LIM</span></h2>
+                <ul class="business_catgnav list-unstyled mb-3">
+                  <li>
+                    <figure class="bsbig_fig m-0"> 
+                      <a href="pages/single_page.html" class="featured_img d-block mb-2" style="border-radius: 6px; overflow: hidden;"> 
+                        <img alt="" src="images/featured_img2.jpg" style="width: 100%; object-fit: cover;"> 
+                      </a>
+                      <figcaption class="mb-2"> 
+                        <a href="pages/single_page.html">Ta'lim — bu shunchaki faktlarni yodlash emas, balki zehnni fikrlashga o'rgatishdir.</a>
+                      </figcaption>
+                      <p class="text-muted-custom">Dunyoda sizdan hech kim tortib ololmaydigan yagona boylik — bu sizning bilimingizdir.</p>
+                    </figure>
+                  </li>
+                </ul>
+                <ul class="spost_nav list-unstyled">
+                  {% for new in talim %}
+                  <li class="mb-2">
+                    <div class="media d-flex"> 
+                      <a href="{{new.id}}" class="media-left me-2" style="flex-shrink: 0;"> 
+                        <img alt="" src="{{new.image.url}}" style="width: 50px; height: 40px; object-fit: cover; border-radius: 4px;"> 
+                      </a>
+                      <div class="media-body"> <a href="{{new.id}}" class="catg_title" style="font-size: 13px;">{{new.title}}</a></div>
+                    </div>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+              <div class="single_post_content custom-neon-card h-100">
+                <h2 class="section-neon-title"><span>TEXNOLOGIYA</span></h2>
+                <ul class="business_catgnav list-unstyled mb-3">
+                  <li>
+                    <figure class="bsbig_fig m-0"> 
+                      <a href="pages/single_page.html" class="featured_img d-block mb-2" style="border-radius: 6px; overflow: hidden;"> 
+                        <img alt="" src="images/featured_img3.jpg" style="width: 100%; object-fit: cover;"> 
+                      </a>
+                      <figcaption class="mb-2"> 
+                        <a href="pages/single_page.html">Texnologiya — bu insoniyat xayolotini haqiqatga aylantiradigan eng kuchli vositadir</a>
+                      </figcaption>
+                      <p class="text-muted-custom">Raqamli dunyoda eng katta xavf — hech qanday tavakkal qilmaslik va o'zgarishlardan qochishdir.</p>
+                    </figure>
+                  </li>
+                </ul>
+                <ul class="spost_nav list-unstyled">
+                  {% for new in texnologiya %}
+                  <li class="mb-2">
+                    <div class="media d-flex"> 
+                      <a href="{{new.id}}" class="media-left me-2" style="flex-shrink: 0;"> 
+                        <img alt="" src="{{new.image.url}}" style="width: 50px; height: 40px; object-fit: cover; border-radius: 4px;"> 
+                      </a>
+                      <div class="media-body"> <a href="{{new.id}}" class="catg_title" style="font-size: 13px;">{{new.title}}</a></div>
+                    </div>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="single_post_content custom-neon-card">
+            <h2 class="section-neon-title"><span>FOTOGRAFIYA</span></h2>
+            <div class="row g-2">
+              {% for new in published %}
+              <div class="col-md-4 col-sm-6 mb-2">
+                <div class="photo_grid" style="border-radius: 6px; overflow: hidden; position: relative;">
+                  <a class="fancybox-buttons" data-fancybox-group="button" href="{{new.id}}"> 
+                    <img src="{{new.image.url}}" alt="" style="width: 100%; height: 150px; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+                  </a>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="single_post_content custom-neon-card">
+            <h2 class="section-neon-title"><span>O'YINLAR</span></h2>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <ul class="business_catgnav list-unstyled m-0">
+                  <li>
+                    <figure class="bsbig_fig m-0"> 
+                      <a class="featured_img d-block mb-3" href="pages/single_page.html" style="border-radius: 6px; overflow: hidden;">
+                        <img src="images/featured_img1.jpg" alt="" style="width: 100%; object-fit: cover;"> 
+                      </a>
+                      <figcaption class="mb-2"> 
+                        <a href="pages/single_page.html" style="font-size: 16px;">O'yin — bu yangi dunyo va cheksiz tasavvur.</a>
+                      </figcaption>
+                      <p class="text-muted-custom">O'yin — bu shunchaki vaqt o'tkazish vositasi emas, balki inson tasavvuri chegaralarini sinovchi virtual san'atdir.</p>
+                    </figure>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <ul class="spost_nav list-unstyled">
+                  {% for new in games %}
+                  <li class="mb-3">
+                    <div class="media d-flex"> 
+                      <a href="{{new.id}}" class="media-left me-3" style="flex-shrink: 0;"> 
+                        <img alt="" src="{{ new.image.url }}" style="width: 80px; height: 60px; object-fit: cover; border-radius: 4px;"> 
+                      </a>
+                      <div class="media-body"> <a href="{{new.id}}" class="catg_title">{{ new.title }}</a> </div>
+                    </div>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-4 col-sm-12">
+        <aside class="right_content">
+          <div class="single_sidebar custom-neon-card">
+            <h2 class="section-neon-title"><span>MASHHUR POSTLAR</span></h2>
+            <ul class="spost_nav list-unstyled">
+              {% for new in published %}
+              <li class="mb-3">
+                <div class="media d-flex"> 
+                  <a href="{{published.id}}" class="media-left me-3" style="flex-shrink: 0;"> 
+                    <img alt="" src="{{new.image.url}}" style="width: 70px; height: 55px; object-fit: cover; border-radius: 4px;"> 
+                  </a>
+                  <div class="media-body"> <a href="{{published.id}}" class="catg_title" style="font-size: 14px;">{{new.title}}</a></div>
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          
+          <div class="single_sidebar custom-neon-card">
+            <ul class="nav nav-tabs border-0 mb-3" role="tablist" style="gap: 5px;">
+              <li role="presentation" class="active"><a href="#category" aria-controls="home" role="tab" data-toggle="tab" style="background: rgba(255,255,255,0.05); color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 13px;">Kategoriya</a></li>
+              <li role="presentation"><a href="#video" aria-controls="profile" role="tab" data-toggle="tab" style="background: rgba(255,255,255,0.05); color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 13px;">Video</a></li>
+            </ul>
+            <div class="tab-content">
+              <div role="tabpanel" class="tab-pane active" id="category">
+                <ul class="list-unstyled">
+                  {% for categ in categrs %}
+                  <li class="cat-item mb-2"><a href="{% url 'category_news' categ.id %}" style="color: #b0a8c0; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#00f2fe'" onmouseout="this.style.color='#b0a8c0'">👉 {{categ.name}}</a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+              <div role="tabpanel" class="tab-pane" id="video">
+                <div class="vide_area text-center">
+                  <iframe width="100%" height="200" src="http://www.youtube.com/embed/h5QWbURNEpA" frameborder="0" allowfullscreen style="border-radius: 6px;"></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="single_sidebar custom-neon-card">
+            <h2 class="section-neon-title"><span>Kategoriyalar Toifasi</span></h2>
+            <select class="catgArchive">
+              {% for categ in categrs %}
+              <option>{{categ.name}}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

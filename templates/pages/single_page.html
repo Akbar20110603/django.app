@@ -1,0 +1,387 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NewsFeed | Maqola</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/font-awesome.min.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/animate.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/font.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/li-scroller.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/slick.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/jquery.fancybox.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/theme.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'assets/css/style.css' %}">
+
+  <style>
+    body {
+      background: radial-gradient(circle at center, #1a1525 0%, #0d0a12 100%);
+      color: #e5e7eb;
+      user-select: none;
+    }
+
+    .header_top {
+      background-color: #110d1a !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .top_nav li a {
+      color: #b0a8c0 !important;
+    }
+    .top_nav li a:hover {
+      color: #00f2fe !important;
+    }
+    .header_top_right p {
+      color: #00f2fe !important;
+      text-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+    }
+
+    .header_banner_area {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      margin: 15px 0;
+      background-image: url('https://www.gi-de.com/files/_processed_/e/1/csm_GD-Spotlight-Bugat-podcast-Header_1dc4589c27.jpg');
+      background-size: cover;
+      background-position: center 35%;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .banner_overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(13, 10, 18, 0.5), rgba(13, 10, 18, 0.85));
+      z-index: 1;
+    }
+
+    .banner_title {
+      position: relative;
+      color: #ffffff;
+      font-size: 55px;
+      font-weight: 900;
+      letter-spacing: 8px;
+      margin: 0;
+      text-transform: uppercase;
+      font-family: 'Oswald', sans-serif;
+      z-index: 2;
+      text-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    @media (max-width: 768px) {
+      .header_banner_area { height: 120px; }
+      .banner_title { font-size: 35px; letter-spacing: 4px; }
+    }
+    
+    .main_content_wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 30px 0;
+    }
+
+    .center_single_page {
+      background: rgba(255, 255, 255, 0.03); 
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 35px;
+      border-radius: 12px;
+      max-width: 780px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .center_single_page h1 {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1.4;
+      margin-top: 15px;
+    }
+
+    .breadcrumb {
+      background: rgba(255, 255, 255, 0.04) !important;
+      padding: 8px 15px;
+    }
+    .breadcrumb li a { color: #00f2fe; }
+    .breadcrumb > .active { color: #b0a8c0; }
+
+    .post_commentbox {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 0;
+      margin-bottom: 20px;
+    }
+    .post_commentbox a, .post_commentbox span {
+      color: #b0a8c0 !important;
+      margin-right: 15px;
+    }
+    .post_commentbox i { color: #d284d2; margin-right: 5px; }
+
+    .single_page_content p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #dbd7e4;
+      margin-bottom: 20px;
+    }
+
+    blockquote {
+      border-left: 4px solid #d284d2;
+      background: rgba(210, 132, 210, 0.05);
+      color: #d284d2;
+      font-style: italic;
+      padding: 15px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .center_contact_area {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .section-neon-title {
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ffffff;
+      background-color: #d284d2;
+      display: inline-block;
+      padding: 6px 20px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 8px rgba(210, 132, 210, 0.6);
+      box-shadow: 0 0 15px rgba(210, 132, 210, 0.3);
+    }
+
+    .center_contact_area p {
+      color: #b0a8c0;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .center_contact_area .form-control {
+      background: #120e1a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      text-align: left;
+      margin-bottom: 15px;
+      padding: 12px 15px;
+      height: auto;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+    .center_contact_area .form-control:focus {
+      border-color: #00f2fe;
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+      background: #161122;
+    }
+
+    .center_contact_area textarea.form-control {
+      height: 120px;
+      resize: none;
+    }
+
+    .center_contact_area input[type="submit"] {
+      background: #d284d2;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 10px 30px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(210, 132, 210, 0.3);
+      display: inline-block;
+    }
+    .center_contact_area input[type="submit"]:hover {
+      background: #c073c0;
+      box-shadow: 0 0 20px rgba(210, 132, 210, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .img-center {
+      margin: 25px auto;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    #footer {
+      background: #09060d !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .footer_widget h2 {
+      color: #fff;
+      border-bottom: 2px solid #00f2fe;
+      padding-bottom: 10px;
+    }
+    .tag_nav li a {
+      background: rgba(255,255,255,0.05);
+      color: #b0a8c0 !important;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+    .tag_nav li a:hover {
+      background: #00f2fe;
+      color: #000 !important;
+    }
+  </style>
+</head>
+<body>
+
+<div id="preloader">
+  <div id="status">&nbsp;</div>
+</div>
+
+<a class="scrollToTop" href="#"><i class="fa fa-angle-up"></i></a>
+
+<div class="container">
+  <header id="header">
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="header_top">
+          <div class="header_top_left">
+            <ul class="top_nav">
+              <li><a href="{% url 'index' %}">Asosiy</a></li>
+              <li><a href="{% url 'contact' %}">Bog'lanish</a></li>
+            </ul>
+          </div>
+          <div class="header_top_right">
+            <p class="kun"></p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-12 col-md-12 col-sm-12">
+          <div class="header_banner_area">
+            <div class="banner_overlay"></div>
+            <h1 class="banner_title">NEWSFEED</h1>
+          </div>
+        </div>
+    </div>
+  </header>
+
+  <section id="contentSection">
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 main_content_wrapper">
+        <div class="center_single_page">
+          
+          <ol class="breadcrumb">
+            <li><a href="/">Asosiy</a></li>
+            <li><a href="#">Texnologiya</a></li>
+            <li class="active">Mobil san'at</li>
+          </ol>
+          
+          <h1>{{new_obj.title}}</h1>
+          <div class="post_commentbox"> 
+            <a href="#"><i class="fa fa-user"></i>Akbar Nurmuhammedov</a> 
+            <span><i class="fa fa-calendar"></i>6:49 AM</span> 
+            <a href="#"><i class="fa fa-tags"></i>Texnologiya</a> 
+          </div>
+          
+          <div class="single_page_content"> 
+            <img class="img-center" src="{{new_obj.image.url}}" alt="Maqola rasmi">
+            <p>{{new_obj.body}}</p>
+            <blockquote> Donec volutpat nibh sit amet libero ornare non laoreet arcu luctus. Donec id arcu quis mauris euismod placerat sit amet ut metus. Sed imperdiet fringilla sem eget euismod. </blockquote>
+            <p>Integer sodales, urna eget interdum eleifend, nulla nibh laoreet nisl, quis dignissim mauris dolor eget mi. Donec at mauris enim. Duis nisi tellus, adipiscing a convallis quis, tristique vitae risus.</p>
+          </div>
+
+          <div class="contact_area center_contact_area">
+            <h2 class="section-neon-title">BIZ BILAN BOG'LANISH</h2>
+            <p>Loyiha va maqolalar yuzasidan o'z fikringiz yoki takliflaringizni qoldiring.</p>
+            <form action="#" class="contact_form">
+              <input class="form-control" type="text" placeholder="Ismingiz*" required>
+              <input class="form-control" type="email" placeholder="Elektron pochta manzilingiz*" required>
+              <textarea class="form-control" placeholder="Xabaringiz*" required></textarea>
+              <input type="submit" value="Xabar yuborish">
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <div class="footer_top">
+      <div class="row">
+        <div class="col-lg-4 col-md-4 col-sm-4">
+          <div class="footer_widget wow fadeInLeftBig">
+            <h2>Flickr rasmlari</h2>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4">
+          <div class="footer_widget wow fadeInDown">
+            <h2>Teg</h2>
+            <ul class="tag_nav">
+              <li><a href="#">O‘yinlar</a></li>
+              <li><a href="#">Sport</a></li>
+              <li><a href="#">Moda</a></li>
+              <li><a href="#">Biznes</a></li>
+              <li><a href="#">Hayot va Uslub</a></li>
+              <li><a href="#">Texnologiya</a></li>
+              <li><a href="#">Surat</a></li>
+              <li><a href="#">Slayder</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4">
+          <div class="footer_widget wow fadeInRightBig">
+            <h2>Bog'lanish</h2>
+            <p style="color: #b0a8c0;">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <address style="color: #dbd7e4;">
+              Perfect News, 1238 S . 123 St. Suite 25 Town City 3333, USA Phone: 123-326-789
+            </address>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer_bottom">
+      <p class="copyright" style="color: #b0a8c0;">Mualliflik huquqi &copy; 2026 <a href="/" style="color: #00f2fe;">NewsFeed</a></p>
+      <p class="developer" style="color: #b0a8c0;">Akbar Nurmuhammedov tomonidan yaratilgan</p>
+    </div>
+  </footer>
+</div>
+
+<script src="{% static 'assets/js/jquery.min.js' %}"></script>
+<script src="{% static 'assets/js/wow.min.js' %}"></script>
+<script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/js/slick.min.js' %}"></script>
+<script src="{% static 'assets/js/jquery.li-scroller.1.0.js' %}"></script>
+<script src="{% static 'assets/js/jquery.newsTicker.min.js' %}"></script>
+<script src="{% static 'assets/js/jquery.fancybox.pack.js' %}"></script>
+<script src="{% static 'assets/js/custom.js' %}"></script>
+
+<script>
+  function realVaqt() {
+    let kun = new Date();
+    let hafta = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+    let haftaKuni = hafta[kun.getDay()];
+    let sana = String(kun.getDate()).padStart(2, '0');
+    let oy = String(kun.getMonth() + 1).padStart(2, '0');
+    let yil = kun.getFullYear();
+    document.querySelector('.header_top_right .kun').innerHTML = `${haftaKuni}, ${sana}.${oy}.${yil}`;
+  }
+  realVaqt();
+  setInterval(realVaqt, 1000);
+</script>
+</body>
+</html>
